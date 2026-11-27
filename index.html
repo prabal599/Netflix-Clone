@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#141414">
+  <title>Netflix - Watch TV Shows Online</title>
+  <link rel="preconnect" href="https://image.tmdb.org">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar" id="navbar">
+    <a class="brand" href="#" aria-label="Netflix home">NETFLIX</a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a class="active" href="#">Home</a>
+      <a href="#tv-shows">TV Shows</a>
+      <a href="#movies">Movies</a>
+      <a href="#new">New &amp; Popular</a>
+      <a href="#my-list">My List</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-button search-toggle" aria-label="Search" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 5 5"></path></svg>
+      </button>
+      <form class="search-box" role="search">
+        <input type="search" placeholder="Titles, people, genres" aria-label="Search titles">
+      </form>
+      <button class="kids-button">Kids</button>
+      <button class="icon-button notifications" aria-label="Notifications">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+        <span class="notification-dot"></span>
+      </button>
+      <button class="profile-button" aria-label="Open profile menu">
+        <span class="avatar">N</span>
+        <svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-label="Featured title">
+      <div class="hero-backdrop"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="title-logo">
+          <span class="n-series">N</span>
+          <span class="series-label">SERIES</span>
+        </div>
+        <h1>STRANGER<br>THINGS</h1>
+        <div class="hero-ranking"><span>#1</span> in TV Shows Today</div>
+        <p class="hero-description">When a young boy vanishes, a small town uncovers a mystery involving secret experiments, terrifying supernatural forces and one strange little girl.</p>
+        <div class="hero-buttons">
+          <button class="play-button" id="playHero">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg>
+            Play
+          </button>
+          <button class="info-button" id="openHero">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 11v6M12 7v.5"></path></svg>
+            More Info
+          </button>
+        </div>
+      </div>
+      <div class="maturity"><span>16+</span></div>
+    </section>
+
+    <div class="catalog" id="catalog"></div>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <article class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <div class="modal-hero" id="modalHero">
+        <div class="modal-hero-shade"></div>
+        <div class="modal-title-wrap">
+          <h2 id="modalTitle"></h2>
+          <div class="modal-actions">
+            <button class="play-button modal-play">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"></path></svg>
+              Play
+            </button>
+            <button class="round-button" id="modalAdd" aria-label="Add to My List">+</button>
+            <button class="round-button" aria-label="Like">^</button>
+          </div>
+        </div>
+      </div>
+      <div class="modal-info">
+        <div class="modal-main">
+          <div class="meta"><span class="match">98% Match</span><span id="modalYear"></span><span class="quality">HD</span></div>
+          <p id="modalDescription"></p>
+        </div>
+        <div class="modal-side">
+          <p><span>Cast:</span> <span id="modalCast"></span></p>
+          <p><span>Genres:</span> <span id="modalGenres"></span></p>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="player" id="player" aria-hidden="true">
+    <button class="player-close" id="playerClose" aria-label="Close player">&times;</button>
+    <div class="player-screen">
+      <div class="player-spinner"></div>
+      <p id="playerTitle">Now Playing</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
